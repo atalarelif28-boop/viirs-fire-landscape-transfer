@@ -1,0 +1,161 @@
+Veri,Doğrulama,Küme,Kat,BA
+Bitki örtüsü,Zamansal 2023–24,A Mevcut (hava + konum + ay),0,0.7599660729431722
+Bitki örtüsü,Grid,A Mevcut (hava + konum + ay),0,0.6459825994166547
+Bitki örtüsü,Grid,A Mevcut (hava + konum + ay),1,0.6904176451842123
+Bitki örtüsü,Grid,A Mevcut (hava + konum + ay),2,0.7283011609128343
+Bitki örtüsü,Grid,A Mevcut (hava + konum + ay),3,0.7430572480840578
+Bitki örtüsü,Grid,A Mevcut (hava + konum + ay),4,0.7085383015186681
+Bitki örtüsü,"0,5° blok",A Mevcut (hava + konum + ay),0,0.5529940612619755
+Bitki örtüsü,"0,5° blok",A Mevcut (hava + konum + ay),1,0.6929124945266434
+Bitki örtüsü,"0,5° blok",A Mevcut (hava + konum + ay),2,0.6926846007583173
+Bitki örtüsü,"0,5° blok",A Mevcut (hava + konum + ay),3,0.6375270304032807
+Bitki örtüsü,"0,5° blok",A Mevcut (hava + konum + ay),4,0.606801253185301
+Bitki örtüsü,"1,0° blok",A Mevcut (hava + konum + ay),0,0.50948398896479
+Bitki örtüsü,"1,0° blok",A Mevcut (hava + konum + ay),1,0.5941969469354553
+Bitki örtüsü,"1,0° blok",A Mevcut (hava + konum + ay),2,0.5522011020989412
+Bitki örtüsü,"1,0° blok",A Mevcut (hava + konum + ay),3,0.6837256791483113
+Bitki örtüsü,"1,0° blok",A Mevcut (hava + konum + ay),4,0.5332651931823734
+Bitki örtüsü,Zamansal 2023–24,B Mevcut + yeni,0,0.7748091603053435
+Bitki örtüsü,Grid,B Mevcut + yeni,0,0.7030771273098855
+Bitki örtüsü,Grid,B Mevcut + yeni,1,0.732958558820878
+Bitki örtüsü,Grid,B Mevcut + yeni,2,0.7611521193212084
+Bitki örtüsü,Grid,B Mevcut + yeni,3,0.7174230576542909
+Bitki örtüsü,Grid,B Mevcut + yeni,4,0.7702559092269777
+Bitki örtüsü,"0,5° blok",B Mevcut + yeni,0,0.737280131893568
+Bitki örtüsü,"0,5° blok",B Mevcut + yeni,1,0.7578372367196824
+Bitki örtüsü,"0,5° blok",B Mevcut + yeni,2,0.7029561373571904
+Bitki örtüsü,"0,5° blok",B Mevcut + yeni,3,0.6815564343128893
+Bitki örtüsü,"0,5° blok",B Mevcut + yeni,4,0.6547332192166634
+Bitki örtüsü,"1,0° blok",B Mevcut + yeni,0,0.6518524741838665
+Bitki örtüsü,"1,0° blok",B Mevcut + yeni,1,0.6713903667307368
+Bitki örtüsü,"1,0° blok",B Mevcut + yeni,2,0.7044027201618063
+Bitki örtüsü,"1,0° blok",B Mevcut + yeni,3,0.7525458085935006
+Bitki örtüsü,"1,0° blok",B Mevcut + yeni,4,0.6403894238837868
+Bitki örtüsü,Zamansal 2023–24,C Koordinatsız (hava + ay),0,0.5903307888040712
+Bitki örtüsü,Grid,C Koordinatsız (hava + ay),0,0.6144657621813173
+Bitki örtüsü,Grid,C Koordinatsız (hava + ay),1,0.5791618402069033
+Bitki örtüsü,Grid,C Koordinatsız (hava + ay),2,0.6061402396232318
+Bitki örtüsü,Grid,C Koordinatsız (hava + ay),3,0.6091122349500366
+Bitki örtüsü,Grid,C Koordinatsız (hava + ay),4,0.5957011252473656
+Bitki örtüsü,"0,5° blok",C Koordinatsız (hava + ay),0,0.49780436347327567
+Bitki örtüsü,"0,5° blok",C Koordinatsız (hava + ay),1,0.6008817018399968
+Bitki örtüsü,"0,5° blok",C Koordinatsız (hava + ay),2,0.601068969871076
+Bitki örtüsü,"0,5° blok",C Koordinatsız (hava + ay),3,0.6122946335495766
+Bitki örtüsü,"0,5° blok",C Koordinatsız (hava + ay),4,0.5577500133409776
+Bitki örtüsü,"1,0° blok",C Koordinatsız (hava + ay),0,0.4864022326465174
+Bitki örtüsü,"1,0° blok",C Koordinatsız (hava + ay),1,0.5320305000317072
+Bitki örtüsü,"1,0° blok",C Koordinatsız (hava + ay),2,0.5451194972447526
+Bitki örtüsü,"1,0° blok",C Koordinatsız (hava + ay),3,0.5962633874417417
+Bitki örtüsü,"1,0° blok",C Koordinatsız (hava + ay),4,0.4941969340649769
+Bitki örtüsü,Zamansal 2023–24,D Koordinatsız + yeni,0,0.773960983884648
+Bitki örtüsü,Grid,D Koordinatsız + yeni,0,0.7024036463518936
+Bitki örtüsü,Grid,D Koordinatsız + yeni,1,0.7351827861605701
+Bitki örtüsü,Grid,D Koordinatsız + yeni,2,0.7605019066703871
+Bitki örtüsü,Grid,D Koordinatsız + yeni,3,0.7244758239228748
+Bitki örtüsü,Grid,D Koordinatsız + yeni,4,0.7669968253592951
+Bitki örtüsü,"0,5° blok",D Koordinatsız + yeni,0,0.7318774424540401
+Bitki örtüsü,"0,5° blok",D Koordinatsız + yeni,1,0.758456307814801
+Bitki örtüsü,"0,5° blok",D Koordinatsız + yeni,2,0.7132426752874317
+Bitki örtüsü,"0,5° blok",D Koordinatsız + yeni,3,0.7010008787573337
+Bitki örtüsü,"0,5° blok",D Koordinatsız + yeni,4,0.6551621829579387
+Bitki örtüsü,"1,0° blok",D Koordinatsız + yeni,0,0.7194875643324022
+Bitki örtüsü,"1,0° blok",D Koordinatsız + yeni,1,0.6752527273562192
+Bitki örtüsü,"1,0° blok",D Koordinatsız + yeni,2,0.7083998926795039
+Bitki örtüsü,"1,0° blok",D Koordinatsız + yeni,3,0.7534341481516951
+Bitki örtüsü,"1,0° blok",D Koordinatsız + yeni,4,0.6360946824127243
+Bitki örtüsü,Zamansal 2023–24,E Yalnızca yeni (+ ay),0,0.7578456318914335
+Bitki örtüsü,Grid,E Yalnızca yeni (+ ay),0,0.710201735661472
+Bitki örtüsü,Grid,E Yalnızca yeni (+ ay),1,0.7160746609063742
+Bitki örtüsü,Grid,E Yalnızca yeni (+ ay),2,0.7536459258131887
+Bitki örtüsü,Grid,E Yalnızca yeni (+ ay),3,0.7052960909361714
+Bitki örtüsü,Grid,E Yalnızca yeni (+ ay),4,0.754896331240128
+Bitki örtüsü,"0,5° blok",E Yalnızca yeni (+ ay),0,0.7462896535274223
+Bitki örtüsü,"0,5° blok",E Yalnızca yeni (+ ay),1,0.7454707267487968
+Bitki örtüsü,"0,5° blok",E Yalnızca yeni (+ ay),2,0.7058213916485088
+Bitki örtüsü,"0,5° blok",E Yalnızca yeni (+ ay),3,0.6928019436044558
+Bitki örtüsü,"0,5° blok",E Yalnızca yeni (+ ay),4,0.6351815034301136
+Bitki örtüsü,"1,0° blok",E Yalnızca yeni (+ ay),0,0.7224310309903095
+Bitki örtüsü,"1,0° blok",E Yalnızca yeni (+ ay),1,0.6552112238717196
+Bitki örtüsü,"1,0° blok",E Yalnızca yeni (+ ay),2,0.6935690256537264
+Bitki örtüsü,"1,0° blok",E Yalnızca yeni (+ ay),3,0.7502059990104066
+Bitki örtüsü,"1,0° blok",E Yalnızca yeni (+ ay),4,0.6354825894744446
+Tüm veri,Zamansal 2023–24,A Mevcut (hava + konum + ay),0,0.8172866520787746
+Tüm veri,Grid,A Mevcut (hava + konum + ay),0,0.7125651476680476
+Tüm veri,Grid,A Mevcut (hava + konum + ay),1,0.538968833091342
+Tüm veri,Grid,A Mevcut (hava + konum + ay),2,0.704636797152737
+Tüm veri,Grid,A Mevcut (hava + konum + ay),3,0.74882810748838
+Tüm veri,Grid,A Mevcut (hava + konum + ay),4,0.6966485660669497
+Tüm veri,"0,5° blok",A Mevcut (hava + konum + ay),0,0.623993424572218
+Tüm veri,"0,5° blok",A Mevcut (hava + konum + ay),1,0.524829206491757
+Tüm veri,"0,5° blok",A Mevcut (hava + konum + ay),2,0.5335529620898868
+Tüm veri,"0,5° blok",A Mevcut (hava + konum + ay),3,0.6728944077367355
+Tüm veri,"0,5° blok",A Mevcut (hava + konum + ay),4,0.5761327412404114
+Tüm veri,"1,0° blok",A Mevcut (hava + konum + ay),0,0.5706123490492253
+Tüm veri,"1,0° blok",A Mevcut (hava + konum + ay),1,0.5113094250500309
+Tüm veri,"1,0° blok",A Mevcut (hava + konum + ay),2,0.495737020974911
+Tüm veri,"1,0° blok",A Mevcut (hava + konum + ay),3,0.5329344857537849
+Tüm veri,"1,0° blok",A Mevcut (hava + konum + ay),4,0.5382309547549112
+Tüm veri,Zamansal 2023–24,B Mevcut + yeni,0,0.8263129102844639
+Tüm veri,Grid,B Mevcut + yeni,0,0.6006495675913022
+Tüm veri,Grid,B Mevcut + yeni,1,0.5461604718556572
+Tüm veri,Grid,B Mevcut + yeni,2,0.6749643223531613
+Tüm veri,Grid,B Mevcut + yeni,3,0.7690062628110541
+Tüm veri,Grid,B Mevcut + yeni,4,0.6948040561037251
+Tüm veri,"0,5° blok",B Mevcut + yeni,0,0.6684597799008296
+Tüm veri,"0,5° blok",B Mevcut + yeni,1,0.5168788889601642
+Tüm veri,"0,5° blok",B Mevcut + yeni,2,0.6232508061642041
+Tüm veri,"0,5° blok",B Mevcut + yeni,3,0.6412332765144859
+Tüm veri,"0,5° blok",B Mevcut + yeni,4,0.6879253740080902
+Tüm veri,"1,0° blok",B Mevcut + yeni,0,0.6095152966471489
+Tüm veri,"1,0° blok",B Mevcut + yeni,1,0.5243284500787588
+Tüm veri,"1,0° blok",B Mevcut + yeni,2,0.520015312462526
+Tüm veri,"1,0° blok",B Mevcut + yeni,3,0.5866353144900701
+Tüm veri,"1,0° blok",B Mevcut + yeni,4,0.6815847682952024
+Tüm veri,Zamansal 2023–24,C Koordinatsız (hava + ay),0,0.6044857768052516
+Tüm veri,Grid,C Koordinatsız (hava + ay),0,0.6032776674748477
+Tüm veri,Grid,C Koordinatsız (hava + ay),1,0.5269385604414188
+Tüm veri,Grid,C Koordinatsız (hava + ay),2,0.6303447161506168
+Tüm veri,Grid,C Koordinatsız (hava + ay),3,0.5644103314444431
+Tüm veri,Grid,C Koordinatsız (hava + ay),4,0.5762140272709961
+Tüm veri,"0,5° blok",C Koordinatsız (hava + ay),0,0.6121998488889244
+Tüm veri,"0,5° blok",C Koordinatsız (hava + ay),1,0.5085897908781833
+Tüm veri,"0,5° blok",C Koordinatsız (hava + ay),2,0.4952821682060002
+Tüm veri,"0,5° blok",C Koordinatsız (hava + ay),3,0.6000509612343162
+Tüm veri,"0,5° blok",C Koordinatsız (hava + ay),4,0.5307142695275469
+Tüm veri,"1,0° blok",C Koordinatsız (hava + ay),0,0.5760218148216373
+Tüm veri,"1,0° blok",C Koordinatsız (hava + ay),1,0.5311171776263368
+Tüm veri,"1,0° blok",C Koordinatsız (hava + ay),2,0.4780173919002081
+Tüm veri,"1,0° blok",C Koordinatsız (hava + ay),3,0.5549506761404951
+Tüm veri,"1,0° blok",C Koordinatsız (hava + ay),4,0.49300978199358647
+Tüm veri,Zamansal 2023–24,D Koordinatsız + yeni,0,0.8200218818380745
+Tüm veri,Grid,D Koordinatsız + yeni,0,0.5627424543250416
+Tüm veri,Grid,D Koordinatsız + yeni,1,0.538208987479185
+Tüm veri,Grid,D Koordinatsız + yeni,2,0.6797221748265377
+Tüm veri,Grid,D Koordinatsız + yeni,3,0.7662297991913477
+Tüm veri,Grid,D Koordinatsız + yeni,4,0.6951071681819878
+Tüm veri,"0,5° blok",D Koordinatsız + yeni,0,0.7356948514440389
+Tüm veri,"0,5° blok",D Koordinatsız + yeni,1,0.51310018282122
+Tüm veri,"0,5° blok",D Koordinatsız + yeni,2,0.6158536323547723
+Tüm veri,"0,5° blok",D Koordinatsız + yeni,3,0.6486135029698099
+Tüm veri,"0,5° blok",D Koordinatsız + yeni,4,0.6837828165896808
+Tüm veri,"1,0° blok",D Koordinatsız + yeni,0,0.7037766758970982
+Tüm veri,"1,0° blok",D Koordinatsız + yeni,1,0.5230172532102688
+Tüm veri,"1,0° blok",D Koordinatsız + yeni,2,0.527296770546307
+Tüm veri,"1,0° blok",D Koordinatsız + yeni,3,0.6194386690621809
+Tüm veri,"1,0° blok",D Koordinatsız + yeni,4,0.6727864758773703
+Tüm veri,Zamansal 2023–24,E Yalnızca yeni (+ ay),0,0.8134573304157549
+Tüm veri,Grid,E Yalnızca yeni (+ ay),0,0.5830036177239839
+Tüm veri,Grid,E Yalnızca yeni (+ ay),1,0.5285737014463902
+Tüm veri,Grid,E Yalnızca yeni (+ ay),2,0.6676629279205637
+Tüm veri,Grid,E Yalnızca yeni (+ ay),3,0.7584693645907951
+Tüm veri,Grid,E Yalnızca yeni (+ ay),4,0.6693757757228996
+Tüm veri,"0,5° blok",E Yalnızca yeni (+ ay),0,0.8257964521834253
+Tüm veri,"0,5° blok",E Yalnızca yeni (+ ay),1,0.511207822823786
+Tüm veri,"0,5° blok",E Yalnızca yeni (+ ay),2,0.6069783119286539
+Tüm veri,"0,5° blok",E Yalnızca yeni (+ ay),3,0.6401898891739594
+Tüm veri,"0,5° blok",E Yalnızca yeni (+ ay),4,0.6824781317158105
+Tüm veri,"1,0° blok",E Yalnızca yeni (+ ay),0,0.8095522888350029
+Tüm veri,"1,0° blok",E Yalnızca yeni (+ ay),1,0.526191419892298
+Tüm veri,"1,0° blok",E Yalnızca yeni (+ ay),2,0.5488185552256744
+Tüm veri,"1,0° blok",E Yalnızca yeni (+ ay),3,0.5968242392633816
+Tüm veri,"1,0° blok",E Yalnızca yeni (+ ay),4,0.6756772840371159

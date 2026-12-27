@@ -4,15 +4,18 @@ Kullanım:  python make_figures.py
 Gerekli paketler: numpy, pandas, scipy, matplotlib
 
 Girdiler (VERI_KLASORU içinde):
-  kat.csv  - özellik kümelerinin kat bazında BA sonuçları (notebook 13. bölüm)
-  zk.csv   - aynı grid / aynı saat tasarımı, kat bazında BA (notebook 14. bölüm)
-  s30.csv  - aynı grid 2–30 gün tasarımı, kat bazında BA (notebook 14. bölüm)
-  fire_archive_SV-C2_827502.csv - FIRMS VIIRS arşivi
-  TUR_ADM1.geojson - geoBoundaries il sınırları
+  SONUC_KLASORU (depodaki sonuclar/ klasörü):
+    yeni_degisken_kat_sonuclari.csv - özellik kümelerinin kat bazında BA sonuçları (notebook 13. bölüm)
+    ayni_grid_kat_sonuclari.csv     - aynı grid / aynı saat tasarımı, kat bazında BA (notebook 14. bölüm)
+    ayni_grid_30gun_sonuclari.csv   - aynı grid 2–30 gün tasarımı, kat bazında BA (notebook 14. bölüm)
+  VERI_KLASORU (depoda yok, kaynaklardan indirilir):
+    fire_archive_SV-C2_827502.csv - FIRMS VIIRS arşivi
+    TUR_ADM1.geojson - geoBoundaries il sınırları
 Çıktılar CIKTI_KLASORU'ne PNG (300 dpi) ve PDF olarak yazılır.
 """
 import os
-VERI_KLASORU = "."      # girdi dosyalarının bulunduğu klasör
+VERI_KLASORU = "."      # FIRMS arşivi ve il sınırlarının bulunduğu klasör
+SONUC_KLASORU = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sonuclar")
 CIKTI_KLASORU = "sekiller"
 os.makedirs(CIKTI_KLASORU, exist_ok=True)
 
@@ -99,7 +102,7 @@ def ci(x):
     x=np.asarray(x); m=x.mean(); h=stats.t.ppf(.975,len(x)-1)*x.std(ddof=1)/np.sqrt(len(x)); return m,m-h,m+h
 def chance(ax): ax.axhline(.5,ls=(0,(4,3)),lw=.7,color='#888',zorder=0); 
 def grid(ax): ax.yaxis.grid(True,lw=.4,color='#e5e5e5'); ax.set_axisbelow(True)
-kat=pd.read_csv(C+'kat.csv')
+kat=pd.read_csv(os.path.join(SONUC_KLASORU,'yeni_degisken_kat_sonuclari.csv'))
 # ---------- Fig 2
 fig,ax=plt.subplots(figsize=(3.4,2.6))
 ser=[('Bitki örtüsü','Vegetation fires','#257de0',-0.06),('Tüm veri','All detections (incl. static sources)','#f47230',0.06)]
@@ -128,7 +131,7 @@ ax.set_ylabel('Balanced Accuracy')
 ax.legend(loc='center left',bbox_to_anchor=(1.01,.5),fontsize=7,handletextpad=.3,labelspacing=.8)
 fig.tight_layout(); fig.savefig(O+'Fig3_feature_sets.png'); fig.savefig(O+'Fig3_feature_sets.pdf'); plt.close()
 # ---------- Fig 4
-zk=pd.read_csv(C+'zk.csv'); s30=pd.read_csv(C+'s30.csv')
+zk=pd.read_csv(os.path.join(SONUC_KLASORU,'ayni_grid_kat_sonuclari.csv')); s30=pd.read_csv(os.path.join(SONUC_KLASORU,'ayni_grid_30gun_sonuclari.csv'))
 des=[('sh','Same hour,\nother cell'),('sc','Same cell,\n≥2 days'),('s30','Same cell,\n2–30 days')]
 def sub(d,s,k):
     if d=='sh': t=zk[(zk.Veri=='Bitki örtüsü | aynı saat')]
