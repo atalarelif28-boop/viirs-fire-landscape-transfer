@@ -1,4 +1,4 @@
-"""Makale şekilleri (Fig. 1–4), İngilizce etiketli.
+"""Makale şekilleri (Fig. 1–5), İngilizce etiketli.
 
 Kullanım:  python make_figures.py
 Gerekli paketler: numpy, pandas, scipy, matplotlib
@@ -130,7 +130,7 @@ chance(ax); grid(ax); ax.set_xticks(range(3)); ax.set_xticklabels(SCL); ax.set_y
 ax.set_ylabel('Balanced Accuracy')
 ax.legend(loc='center left',bbox_to_anchor=(1.01,.5),fontsize=7,handletextpad=.3,labelspacing=.8)
 fig.tight_layout(); fig.savefig(O+'Fig3_feature_sets.png'); fig.savefig(O+'Fig3_feature_sets.pdf'); plt.close()
-# ---------- Fig 4
+# ---------- Fig 5 (makalede Şekil 5: negatif tasarımları)
 zk=pd.read_csv(os.path.join(SONUC_KLASORU,'ayni_grid_kat_sonuclari.csv')); s30=pd.read_csv(os.path.join(SONUC_KLASORU,'ayni_grid_30gun_sonuclari.csv'))
 des=[('sh','Same hour,\nother cell'),('sc','Same cell,\n≥2 days'),('s30','Same cell,\n2–30 days')]
 def sub(d,s,k):
@@ -154,10 +154,10 @@ for ax,s,sl in zip(axs,SC,SCL):
     ax.set_title(sl,fontsize=8,loc='left',color='#222'); ax.set_xlim(-.5,2.5)
 axs[0].set_ylabel('Balanced Accuracy'); axs[0].set_ylim(.40,.72)
 h,l=axs[0].get_legend_handles_labels(); fig.legend(h,l,loc='upper center',ncol=2,fontsize=7,bbox_to_anchor=(.55,1.0))
-fig.tight_layout(rect=(0,0,1,.92)); fig.savefig(O+'Fig4_negative_designs.png'); fig.savefig(O+'Fig4_negative_designs.pdf'); plt.close()
-print('Fig. 2-4 yazildi')
+fig.tight_layout(rect=(0,0,1,.92)); fig.savefig(O+'Fig5_negative_designs.png'); fig.savefig(O+'Fig5_negative_designs.pdf'); plt.close()
+print('Fig. 2, 3 ve 5 yazildi')
 
-# ================= Fig. 5: grup bazinda permutasyon onemi =================
+# ================= Fig. 4: grup bazinda permutasyon onemi =================
 # Degerler notebook 15d ciktisindan (Tablo 7): 5 kat x 5 tekrar ortalamasi, BA dususu
 imp = {  # grup: (D grid, D 1deg, B grid, B 1deg)
  'Land cover':(0.103,0.099,0.091,0.085), 'Topography':(0.105,0.093,0.092,0.079),
@@ -179,5 +179,5 @@ for ax,(title,i0) in zip(axs,[('Set D (no coordinates)',0),('Set B (with coordin
     ax.set_title(title,fontsize=8,loc='left',color='#222'); ax.set_xlabel('Drop in Balanced Accuracy when shuffled')
     ax.spines['left'].set_visible(False); ax.tick_params(axis='y',length=0)
 h,l=axs[0].get_legend_handles_labels(); axs[1].legend(h,l,loc='lower right',fontsize=7)
-fig.tight_layout(); fig.savefig(O+'Fig5_permutation_importance.png'); fig.savefig(O+'Fig5_permutation_importance.pdf'); plt.close()
-print('Fig. 5 yazildi')
+fig.tight_layout(); fig.savefig(O+'Fig4_permutation_importance.png'); fig.savefig(O+'Fig4_permutation_importance.pdf'); plt.close()
+print('Fig. 4 yazildi')
