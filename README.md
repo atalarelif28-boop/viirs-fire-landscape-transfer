@@ -14,7 +14,7 @@ Bu depo, FIRMS (Suomi-NPP VIIRS 375 m) aktif yangın tespitlerini ERA5-Land hava
 | `gee/0_era5land_grid_test.js` | ERA5-Land grid merkezlerinin (0,1°) dışa aktarımı; FIRMS tespitleri bu gridlere atanır (`era5land_20240614_test.csv`) |
 | `gee/era5_ornekleri.js` | FIRMS örneklerine olaydan 6 saat önceki ERA5-Land değerlerini ekler; yıllık `era5_firms_YYYY.csv` dosyalarını üretir |
 | `gee/modis_capraz_dogrulama.js` | Mekânsal test noktalarında MODIS Terra+Aqua (MOD14A1/MYD14A1) FireMask çapraz kontrolü: 0,1° hücre karesindeki en yüksek kod, aynı gün (`modis_kod_ayni_gun`) ve ±1 gün (`modis_kod_pm1_gun`). Girdi: `modis_capraz_dogrulama_noktalari.csv` (GEE asset olarak yüklenir); çıktısı notebook 10. bölümde kullanılır |
-| `figures/make_figures.py` | Makaledeki beş şekli (Fig. 1–5, İngilizce) üretir; girdiler `sonuclar/` klasöründeki kat bazında sonuç tabloları, FIRMS arşivi ve `TUR_ADM1.geojson` |
+| `figures/make_figures.py` | Makaledeki beş şekli (Fig. 1–5, İngilizce) üretir. Şekil genişliği seçilir: `python make_figures.py --genislik 17` (tam sayfa, yazılar ≥ 9 pt; varsayılan) ya da `--genislik 11.5` (dar sütun). Girdiler: `sonuclar/` klasöründeki kat bazında sonuç tabloları, FIRMS arşivi ve `TUR_ADM1.geojson` |
 | `figures/make_supp.py` | Ek materyal şekilleri S1–S2; girdi FIRMS arşivi |
 | `sonuclar/` | Notebook'un ürettiği sonuç tabloları (CSV): `yeni_degisken_kat_sonuclari.csv` (özellik kümeleri, kat bazında BA; 13. bölüm), `yeni_degisken_ablasyon.csv` (değişken grubu ekleme/çıkarma; 13. bölüm), `blok_mekansal_dogrulama.csv` (gruplama ölçeğine göre BA; 12. bölüm), `ayni_grid_kat_sonuclari.csv` ve `ayni_grid_30gun_sonuclari.csv` (negatif tasarımları, kat bazında BA; 14. bölüm) |
 
