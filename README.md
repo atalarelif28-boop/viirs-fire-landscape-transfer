@@ -1,6 +1,6 @@
 # Machine-learning prediction of VIIRS active fire detections
 
-Code and results for the article **"Machine-learning prediction of VIIRS active fire detections: spatial block cross-validation and the role of land-cover and topographic features"** by Elif Atalar and İdris Sancaktar (Ondokuz Mayıs University, Samsun, Türkiye).
+Code and results for the article **"Machine-learning prediction of VIIRS active fire detections: spatial block cross-validation and the role of land-cover and topographic features"** by Elif Atalar (Ondokuz Mayıs University, Samsun, Türkiye).
 
 The analysis classifies NASA FIRMS VIIRS (Suomi-NPP, 375 m) active fire detections in Antalya–Muğla, Türkiye (2012–2024). It uses ERA5-Land weather, MODIS NDVI, SRTM topography, CORINE land cover and human-influence variables. Models are evaluated with a temporal hold-out test (2012–2022 training, 2023–2024 testing). They are also evaluated with grouped cross-validation at the grid-cell level and in 0.5° and 1° spatial blocks. Three negative-sampling designs separate the spatial signal from the temporal signal.
 

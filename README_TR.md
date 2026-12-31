@@ -1,6 +1,6 @@
 # VIIRS aktif yangın tespitlerinin makine öğrenmesi ile tahmini
 
-**"Machine-learning prediction of VIIRS active fire detections: spatial block cross-validation and the role of land-cover and topographic features"** (Türkçe: *VIIRS aktif yangın tespitlerinin makine öğrenmesi ile tahmini: mekânsal blok çapraz doğrulama ve arazi örtüsü ile topoğrafik özniteliklerin rolü*) başlıklı makalenin kodu ve sonuçları. Yazarlar: Elif Atalar, İdris Sancaktar (Ondokuz Mayıs Üniversitesi).
+**"Machine-learning prediction of VIIRS active fire detections: spatial block cross-validation and the role of land-cover and topographic features"** (Türkçe: *VIIRS aktif yangın tespitlerinin makine öğrenmesi ile tahmini: mekânsal blok çapraz doğrulama ve arazi örtüsü ile topoğrafik özniteliklerin rolü*) başlıklı makalenin kodu ve sonuçları. Yazar: Elif Atalar (Ondokuz Mayıs Üniversitesi).
 
 > English version: [`README.md`](README.md)
 
