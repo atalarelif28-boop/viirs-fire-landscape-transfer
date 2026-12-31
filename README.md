@@ -1,61 +1,78 @@
-# Antalya–Muğla çevresinde VIIRS aktif yangın tespitlerinin makine öğrenmesiyle sınıflandırılması
+# Machine-learning prediction of VIIRS active fire detections
 
-Bu depo, FIRMS (Suomi-NPP VIIRS 375 m) aktif yangın tespitlerini ERA5-Land hava durumu, NDVI, topoğrafya, arazi örtüsü ve insan etkisi değişkenleriyle sınıflandıran analizin kodunu içerir. Analiz, zamansal testin yanında grid düzeyinde ve 0,5°/1° blok düzeyinde gruplu çapraz doğrulama ve negatif örnekleme tasarımına dayalı zamansal sinyal ayrıştırması yapar.
+Code and results for the article **"Machine-learning prediction of VIIRS active fire detections: spatial block cross-validation and the role of land-cover and topographic features"** by Elif Atalar and İdris Sancaktar (Ondokuz Mayıs University, Samsun, Türkiye).
 
-> Makale künyesi ve DOI: _yayın sonrası eklenecek_
+The analysis classifies NASA FIRMS VIIRS (Suomi-NPP, 375 m) active fire detections in Antalya–Muğla, Türkiye (2012–2024). It uses ERA5-Land weather, MODIS NDVI, SRTM topography, CORINE land cover and human-influence variables. Models are evaluated with a temporal hold-out test (2012–2022 training, 2023–2024 testing). They are also evaluated with grouped cross-validation at the grid-cell level and in 0.5° and 1° spatial blocks. Three negative-sampling designs separate the spatial signal from the temporal signal.
 
-## İçerik
+> Citation and DOI: _to be added after publication_
+>
+> A Turkish version of this file is available in [`README_TR.md`](README_TR.md).
 
-| Dosya | Açıklama |
+## Contents
+
+| File | Description |
 |---|---|
-| `Yangin_Makine_Ogrenmesi_Final_v3.ipynb` | Ana analiz notebook'u (Google Colab), 17 bölüm |
-| `gee/1_gee_statik_degiskenler.js` | Grid başına topoğrafya, CORINE arazi örtüsü ve yerleşime uzaklık (Google Earth Engine) |
-| `gee/2_gee_ndvi_zaman_serisi.js` | Grid başına MODIS MOD13Q1 NDVI zaman serisi, 2012–2024 |
-| `gee/0_era5land_grid_test.js` | ERA5-Land grid merkezlerinin (0,1°) dışa aktarımı; FIRMS tespitleri bu gridlere atanır (`era5land_20240614_test.csv`) |
-| `gee/era5_ornekleri.js` | FIRMS örneklerine olaydan 6 saat önceki ERA5-Land değerlerini ekler; yıllık `era5_firms_YYYY.csv` dosyalarını üretir |
-| `gee/modis_capraz_dogrulama.js` | Mekânsal test noktalarında MODIS Terra+Aqua (MOD14A1/MYD14A1) FireMask çapraz kontrolü: 0,1° hücre karesindeki en yüksek kod, aynı gün (`modis_kod_ayni_gun`) ve ±1 gün (`modis_kod_pm1_gun`). Girdi: `modis_capraz_dogrulama_noktalari.csv` (GEE asset olarak yüklenir); çıktısı notebook 10. bölümde kullanılır |
-| `figures/make_figures.py` | Makaledeki beş şekli (Fig. 1–5, İngilizce) üretir. Şekil genişliği seçilir: `python make_figures.py --genislik 17` (tam sayfa, yazılar ≥ 9 pt; varsayılan) ya da `--genislik 11.5` (dar sütun). Girdiler: `sonuclar/` klasöründeki kat bazında sonuç tabloları, FIRMS arşivi ve `TUR_ADM1.geojson` |
-| `figures/make_supp.py` | Ek materyal şekilleri S1–S2; girdi FIRMS arşivi |
-| `sonuclar/` | Notebook'un ürettiği sonuç tabloları (CSV): `yeni_degisken_kat_sonuclari.csv` (özellik kümeleri, kat bazında BA; 13. bölüm), `yeni_degisken_ablasyon.csv` (değişken grubu ekleme/çıkarma; 13. bölüm), `blok_mekansal_dogrulama.csv` (gruplama ölçeğine göre BA; 12. bölüm), `ayni_grid_kat_sonuclari.csv` ve `ayni_grid_30gun_sonuclari.csv` (negatif tasarımları, kat bazında BA; 14. bölüm) |
+| `Yangin_Makine_Ogrenmesi_Final_v3.ipynb` | Main analysis notebook (Google Colab), 17 sections |
+| `gee/1_gee_statik_degiskenler.js` | Per-cell topography, CORINE land cover and distance to settlements (Google Earth Engine) |
+| `gee/2_gee_ndvi_zaman_serisi.js` | Per-cell MODIS MOD13Q1 NDVI time series, 2012–2024 |
+| `gee/0_era5land_grid_test.js` | Exports the ERA5-Land grid-cell centres (0.1°); FIRMS detections are assigned to these cells (`era5land_20240614_test.csv`) |
+| `gee/era5_ornekleri.js` | Adds ERA5-Land values from 6 hours before each event to the FIRMS samples; writes yearly `era5_firms_YYYY.csv` files |
+| `gee/modis_capraz_dogrulama.js` | MODIS Terra+Aqua (MOD14A1/MYD14A1) FireMask cross-check at the spatial test points. It records the highest code in the 0.1° cell, same day (`modis_kod_ayni_gun`) and ±1 day (`modis_kod_pm1_gun`). Input: `modis_capraz_dogrulama_noktalari.csv`, uploaded as a GEE asset. The output is used in notebook Section 10 |
+| `figures/make_figures.py` | Produces the five figures of the article (Figs. 1–5). Set the figure width with `python make_figures.py --genislik 17` (full page, text ≥ 9 pt; default) or `--genislik 11.5` (single column). Inputs: the per-fold result tables in `sonuclar/`, the FIRMS archive and `TUR_ADM1.geojson` |
+| `figures/make_supp.py` | Supplementary figures S1–S2; input: the FIRMS archive |
+| `sonuclar/` | Result tables (CSV) produced by the notebook (see below) |
 
-## Veri kaynakları
+### Result tables (`sonuclar/`)
 
-Bütün girdi verileri açıktır; depo ham veriyi içermez.
-
-| Veri | Kaynak | Not |
+| File | Content | Notebook section |
 |---|---|---|
-| Aktif yangın tespitleri | NASA FIRMS, VIIRS S-NPP 375 m arşivi (standart kalite) | 20.10.2012–31.12.2024; `type` alanı kullanılır. Collection 2 standart ürün (`version` = 2), Ekim 2026'da indirildi; Mayıs 2025'te `type` alanındaki hata düzeltilerek yeniden işlenmiş sürüm |
-| Hava durumu | ERA5-Land saatlik (`ECMWF/ERA5_LAND/HOURLY`, GEE) | Olaydan 6 saat önceki saatlik görüntü |
-| NDVI | MODIS MOD13Q1 v061 (GEE) | Olaydan en az 16 gün önce biten son kompozit |
-| Arazi örtüsü | CORINE Land Cover 2018 (GEE) | Tüm yıllar için sabit |
-| Topoğrafya | SRTM (GEE) | Yükselti, eğim, bakı |
-| İl sınırları | geoBoundaries ADM1 | Yalnızca haritalar ve alt küme analizi |
+| `yeni_degisken_kat_sonuclari.csv` | Balanced Accuracy (BA) per fold for each feature set | 13 |
+| `yeni_degisken_ablasyon.csv` | Adding / removing variable groups (ablation) | 13 |
+| `blok_mekansal_dogrulama.csv` | BA by spatial grouping scale | 12 |
+| `ayni_grid_kat_sonuclari.csv`, `ayni_grid_30gun_sonuclari.csv` | BA per fold for the negative-sampling designs | 14 |
 
-## Çalıştırma
+File and folder names are in Turkish (*sonuclar* = results, *kat* = fold, *ayni grid* = same cell).
 
-1. **GEE (hava durumu):** `yangin_model_ornekleri.csv` dosyasını (notebook 2. bölüm) GEE'ye tablo asset'i olarak yükle ve `gee/era5_ornekleri.js` betiğini çalıştır; Tasks sekmesindeki yıllık görevleri başlat. Çok sayıda görev sınıra takılırsa döngü aralığını daraltıp yıl yıl çalıştırabilirsin.
-2. **GEE (yeni değişkenler):** FIRMS'ten üretilen grid listesini (`yeni_degisken_gridleri.csv`, notebook 13. bölüm öncesi) GEE'ye tablo asset'i olarak yükle. İki betikte `GRID_ASSET` satırını kendi asset yolunla değiştir, çalıştır ve Tasks sekmesindeki dışa aktarımları başlat. Çıktılar Drive'da `GEE_yeni_degiskenler/` klasörüne yazılır.
-3. **Colab:** Notebook'u aç, Drive'ı bağla ve **Çalışma zamanı > Tümünü çalıştır** de. Notebook Drive'da `GEE_era5_model/`, `GEE_era5_test/` ve `GEE_yeni_degiskenler/` klasörlerini bekler.
-4. **Süre:** Ücretsiz Colab'da tamamı yaklaşık 2–2,5 saat sürer. En uzun hücreler 13. bölümdeki özellik kümesi karşılaştırması (30–60 dk) ve 15. bölümdeki iç içe doğrulamadır. 13. bölümün ağır hücresi, 14 ve 15. bölümler için atlanabilir (hücre başındaki nota bak).
-5. **Tekrarlanabilirlik:** Rastgelelik `SEED` sabitiyle sabitlenmiştir. Raporlanan sayılar notebook çıktılarında kayıtlıdır.
+## Data sources
 
-## Notebook bölümleri
+All input data are openly available. The repository does not include raw data.
 
-| Bölüm | İçerik |
+| Data | Source | Notes |
+|---|---|---|
+| Active fire detections | NASA FIRMS, VIIRS S-NPP 375 m archive, standard processing | 20 Oct 2012 – 31 Dec 2024; the `type` field is used. Collection 2, downloaded in October 2026, i.e. after FIRMS corrected the `type` field in May 2025 and reprocessed the files |
+| Weather | ERA5-Land hourly (`ECMWF/ERA5_LAND/HOURLY`, GEE) | Hourly image 6 hours before the event |
+| NDVI | MODIS MOD13Q1 v061 (GEE) | Latest composite ending at least 16 days before the event |
+| Land cover | CORINE Land Cover 2018 (GEE) | Held constant for all years |
+| Topography | SRTM (GEE) | Elevation, slope, aspect |
+| Province boundaries | geoBoundaries ADM1 | Maps and subset analyses only |
+
+## How to run
+
+1. **GEE (weather):** Upload `yangin_model_ornekleri.csv` (notebook Section 2) to GEE as a table asset. Run `gee/era5_ornekleri.js` and start the yearly tasks in the Tasks tab. If too many tasks hit the quota, narrow the loop and run one year at a time.
+2. **GEE (static and NDVI variables):** Upload the grid-cell list derived from FIRMS (`yeni_degisken_gridleri.csv`, created before notebook Section 13) as a table asset. In both scripts, replace the `GRID_ASSET` line with your asset path, run them and start the exports in the Tasks tab. Outputs are written to the `GEE_yeni_degiskenler/` folder in Google Drive.
+3. **Colab:** Open the notebook, mount Google Drive and choose **Runtime > Run all**. The notebook expects the Drive folders `GEE_era5_model/`, `GEE_era5_test/` and `GEE_yeni_degiskenler/`.
+4. **Run time:** About 2–2.5 hours on free Colab. The longest cells are the feature-set comparison in Section 13 (30–60 min) and the nested validation in Section 15. The heavy cell in Section 13 can be skipped if you only need Sections 14 and 15 (see the note at the top of that cell).
+5. **Reproducibility:** Randomness is fixed with the `SEED` constant. The reported numbers are saved in the notebook outputs.
+
+## Notebook sections
+
+| Section | Content |
 |---|---|
-| 1–4 | Ortam, FIRMS örnekleri, GEE çıktılarının birleştirilmesi, özellikler |
-| 5–8 | Zamansal test, mekânsal dağılım, görülmemiş gridler, geriye dönük önceliklendirme |
-| 9–10 | Duyarlılık analizleri, MODIS çapraz kontrolü |
-| 11–12 | Yalnızca bitki örtüsü yangınları, blok bazlı mekânsal doğrulama |
-| 13 | NDVI, topoğrafya, arazi örtüsü ve insan etkisi değişkenlerinin katkısı; bootstrap güven aralıkları |
-| 14 | Aynı gridde zamansal karşıtlık (negatif tasarımı, ±30 gün) |
-| 15 | Model ayarı duyarlılığı, iç içe blok doğrulama, variogram, permütasyon önemi |
-| 16–17 | Yorum, sınırlılıklar, kaynaklar |
+| 1–4 | Setup, FIRMS samples, merging GEE outputs, features |
+| 5–8 | Temporal test, spatial distribution, unseen grid cells, retrospective prioritisation |
+| 9–10 | Sensitivity analyses, MODIS cross-check |
+| 11–12 | Vegetation fires only, block-based spatial validation |
+| 13 | Contribution of NDVI, topography, land-cover and human-influence variables; bootstrap confidence intervals |
+| 14 | Same-cell temporal contrast (negative-sampling designs, ±30 days) |
+| 15 | Hyperparameter sensitivity, nested block validation, variogram, permutation importance |
+| 16–17 | Interpretation, limitations, references |
 
-## Sınırlılıklar (özet)
+Notebook comments and outputs are in Turkish.
 
-Etiket bir uydu tespitidir, yangın başlangıcı değildir; saha (OGM) doğrulaması yoktur. Sınıflar dengelenmiştir, model skorları kalibre olasılık değildir. Model operasyonel karar desteği için hazır değildir. Ayrıntılar notebook'un 16. bölümündedir.
+## Limitations (summary)
 
-## Lisans
+The label is a satellite detection, not a confirmed ignition, and there is no field validation against forestry (OGM) records. Classes are balanced, so model scores are not calibrated probabilities. The model is not ready for operational decision support. See notebook Section 16 for details.
 
-MIT (bkz. `LICENSE`).
+## License
+
+MIT (see `LICENSE`).
